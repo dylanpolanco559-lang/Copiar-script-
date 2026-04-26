@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LX SCRIPT - Descarga tu script</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            font-family: monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .lx-badge {
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: #0a0e27;
+            display: inline-block;
+        }
+        .panel {
+            background: rgba(10,14,23,0.95);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid #4ecdc4;
+            margin-bottom: 20px;
+        }
+        .script-box {
+            background: #070b14;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 12px;
+            color: #4ecdc4;
+            border: 1px solid #2a2f45;
+        }
+        .key-box {
+            background: #070b14;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+            border: 1px solid #ffaa44;
+        }
+        .key-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffaa44;
+            letter-spacing: 2px;
+        }
+        button {
+            background: #2a2f45;
+            border: 1px solid #4ecdc4;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #4ecdc4;
+            color: #0a0e27;
+        }
+        .btn-key {
+            border-color: #ffaa44;
+        }
+        .btn-key:hover {
+            background: #ffaa44;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c7293;
+        }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4ecdc4;
+            color: #0a0e27;
+            padding: 12px 24px;
+            border-radius: 10px;
+            animation: fadeOut 2s ease forwards;
+            z-index: 1000;
+        }
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+        .label {
+            color: #8b93b0;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <span class="lx-badge">LX SCRIPT</span>
+                <p style="color:#4ecdc4; margin-top:10px;">Copia tu script y key</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="label">📜 SCRIPT</div>
+            <div class="script-box" id="scriptDisplay">Cargando...</div>
+            <button onclick="copiarScript()">📋 Copiar Script</button>
+        </div>
+
+        <div class="panel">
+            <div class="label">🔑 KEY</div>
+            <div class="key-box">
+                <div class="key-value" id="keyDisplay">Cargando...</div>
+            </div>
+            <button class="btn-key" onclick="copiarKey()">📋 Copiar Key</button>
+        </div>
+
+        <div class="footer">
+            <p>LX SCRIPT - Obtén tu script y key aquí</p>
+        </div>
+    </div>
+
+    <script>
+        // Cargar datos guardados
+        let scriptActual = localStorage.getItem('lx_script') || 'loadstring(game:HttpGet("https://pastebin.com/raw/eGgGczc2"))()';
+        let keyActual = localStorage.getItem('lx_key') || 'LXCOMUNIDAD';
+        
+        document.getElementById('scriptDisplay').textContent = scriptActual;
+        document.getElementById('keyDisplay').textContent = keyActual;
+        
+        function copiarScript() {
+            let script = document.getElementById('scriptDisplay').textContent;
+            navigator.clipboard.writeText(script);
+            mostrarToast('📋 Script copiado');
+        }
+        
+        function copiarKey() {
+            let key = document.getElementById('keyDisplay').textContent;
+            navigator.clipboard.writeText(key);
+            mostrarToast('📋 Key copiada: ' + key);
+        }
+        
+        function mostrarToast(msg) {
+            let toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+    </script>
+</body>
+  </html>
